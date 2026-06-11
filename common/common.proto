@@ -1,0 +1,10 @@
+syntax = "proto3";
+package common;
+option go_package = "github.com/choex2025-ops/choex-proto/gen/common";
+
+message UserInfo {
+  uint64 user_id = 1;
+  string username = 2;
+  string email = 3;
+}
+message Empty {}

@@ -1,0 +1,27 @@
+syntax = "proto3";
+package bill.v1;
+option go_package = "github.com/choex2025-ops/choex-proto/gen/bill/v1";
+
+service BillService {
+  rpc ListBills(ListBillsRequest) returns (ListBillsResponse);
+  rpc CreateBill(CreateBillRequest) returns (CreateBillResponse);
+  rpc DeleteBill(DeleteBillRequest) returns (DeleteBillResponse);
+  rpc GetStats(GetStatsRequest) returns (GetStatsResponse);
+}
+
+message Bill {
+  uint64 id = 1; uint64 user_id = 2; double amount = 3; string type = 4;
+  string category = 5; string note = 6; string bill_date = 7;
+  string created_at = 8; string updated_at = 9;
+}
+message ListBillsRequest { uint64 user_id = 1; string date = 2; }
+message ListBillsResponse { repeated Bill bills = 1; }
+message CreateBillRequest {
+  uint64 user_id = 1; double amount = 2; string type = 3;
+  string category = 4; string note = 5; string bill_date = 6;
+}
+message CreateBillResponse { uint64 id = 1; }
+message DeleteBillRequest { uint64 id = 1; uint64 user_id = 2; }
+message DeleteBillResponse {}
+message GetStatsRequest { uint64 user_id = 1; string month = 2; }
+message GetStatsResponse { double total_income = 1; double total_expense = 2; map<string, double> by_category = 3; }

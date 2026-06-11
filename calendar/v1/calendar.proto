@@ -1,0 +1,32 @@
+syntax = "proto3";
+package calendar.v1;
+option go_package = "github.com/choex2025-ops/choex-proto/gen/calendar/v1";
+
+service CalendarService {
+  rpc ListEvents(ListEventsRequest) returns (ListEventsResponse);
+  rpc CreateEvent(CreateEventRequest) returns (CreateEventResponse);
+  rpc UpdateEvent(UpdateEventRequest) returns (UpdateEventResponse);
+  rpc DeleteEvent(DeleteEventRequest) returns (DeleteEventResponse);
+}
+
+message Event {
+  uint64 id = 1; uint64 user_id = 2; string title = 3; string description = 4;
+  string location = 5; string start_time = 6; string end_time = 7; bool all_day = 8;
+  string color = 9; string created_at = 10; string updated_at = 11;
+}
+message ListEventsRequest { uint64 user_id = 1; }
+message ListEventsResponse { repeated Event events = 1; }
+message CreateEventRequest {
+  uint64 user_id = 1; string title = 2; string description = 3;
+  string location = 4; string start_time = 5; string end_time = 6;
+  bool all_day = 7; string color = 8;
+}
+message CreateEventResponse { uint64 id = 1; }
+message UpdateEventRequest {
+  uint64 id = 1; uint64 user_id = 2; string title = 3; string description = 4;
+  string location = 5; string start_time = 6; string end_time = 7;
+  bool all_day = 8; string color = 9;
+}
+message UpdateEventResponse {}
+message DeleteEventRequest { uint64 id = 1; uint64 user_id = 2; }
+message DeleteEventResponse {}

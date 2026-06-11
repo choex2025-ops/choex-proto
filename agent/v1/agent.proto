@@ -1,0 +1,9 @@
+syntax = "proto3";
+package agent.v1;
+option go_package = "github.com/choex2025-ops/choex-proto/gen/agent/v1";
+
+service AgentService { rpc Chat(ChatRequest) returns (stream ChatResponse); }
+
+message ChatRequest { uint64 user_id = 1; string message = 2; repeated ChatMessage history = 3; }
+message ChatMessage { string role = 1; string content = 2; }
+message ChatResponse { string content = 1; bool done = 2; string error = 3; }

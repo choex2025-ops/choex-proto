@@ -1,0 +1,29 @@
+syntax = "proto3";
+package memory.v1;
+option go_package = "github.com/choex2025-ops/choex-proto/gen/memory/v1";
+
+service MemoryService {
+  rpc ListMemories(ListMemoriesRequest) returns (ListMemoriesResponse);
+  rpc CreateMemory(CreateMemoryRequest) returns (CreateMemoryResponse);
+  rpc ActivateMemory(ActivateMemoryRequest) returns (ActivateMemoryResponse);
+  rpc DeleteMemory(DeleteMemoryRequest) returns (DeleteMemoryResponse);
+  rpc GetVersions(GetVersionsRequest) returns (GetVersionsResponse);
+  rpc SaveVersion(SaveVersionRequest) returns (SaveVersionResponse);
+  rpc RestoreMemory(RestoreMemoryRequest) returns (RestoreMemoryResponse);
+}
+
+message Memory { uint64 id = 1; uint64 user_id = 2; string name = 3; string icon = 4; bool is_active = 5; string created_at = 6; }
+message ListMemoriesRequest { uint64 user_id = 1; }
+message ListMemoriesResponse { repeated Memory memories = 1; }
+message CreateMemoryRequest { uint64 user_id = 1; string name = 2; string icon = 3; }
+message CreateMemoryResponse { uint64 id = 1; }
+message ActivateMemoryRequest { uint64 id = 1; uint64 user_id = 2; }
+message ActivateMemoryResponse {}
+message DeleteMemoryRequest { uint64 id = 1; uint64 user_id = 2; }
+message DeleteMemoryResponse {}
+message GetVersionsRequest { uint64 memory_id = 1; }
+message GetVersionsResponse { string current = 1; string backup = 2; string custom = 3; }
+message SaveVersionRequest { uint64 memory_id = 1; string type = 2; string content = 3; }
+message SaveVersionResponse {}
+message RestoreMemoryRequest { uint64 memory_id = 1; }
+message RestoreMemoryResponse {}
